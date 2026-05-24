@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>S. M. Fayez Ahmed — AI/ML Portfolio</title>
+<style>
+  :root {
+    --ink: #0f1117;
+    --mid: #3a3d4a;
+    --muted: #717585;
+    --accent: #1a56db;
+    --accent2: #0e3fa3;
+    --gold: #c8922a;
+    --line: #e2e5ed;
+    --bg: #ffffff;
+    --surface: #f5f7fc;
+    --tag-bg: #eef2fb;
+    --tag-text: #1a56db;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 10.5pt;
+    line-height: 1.65;
+  }
+
+  .page {
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--ink);
+    color: #fff;
+    padding: 44px 52px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(26,86,219,0.18);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(200,146,42,0.10);
+  }
+  .header-inner {
+    position: relative; z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .name-block h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 32pt;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    color: #fff;
+  }
+  .name-block h1 span { color: #6fa3f7; }
+  .name-block .role-tag {
+    display: inline-block;
+    margin-top: 10px;
+    background: rgba(26,86,219,0.55);
+    border: 1px solid rgba(111,163,247,0.4);
+    color: #c5d9ff;
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+  }
+  .contact-block {
+    text-align: right;
+    font-size: 8.5pt;
+    color: #a8b8d8;
+    line-height: 2;
+  }
+  .contact-block a {
+    color: #6fa3f7;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .contact-block a:hover { text-decoration: underline; }
+  .contact-block .dot { color: var(--gold); margin-right: 6px; }
+
+  /* BODY LAYOUT */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    min-height: calc(100% - 160px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--surface);
+    padding: 36px 24px;
+    border-right: 1px solid var(--line);
+  }
+  .sidebar-section { margin-bottom: 30px; }
+  .sidebar-label {
+    font-size: 6.5pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .skill-group { margin-bottom: 14px; }
+  .skill-group-name {
+    font-size: 8pt;
+    font-weight: 600;
+    color: var(--mid);
+    margin-bottom: 6px;
+  }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 7pt;
+    font-weight: 500;
+    padding: 3px 7px;
+    border-radius: 3px;
+    border: 1px solid rgba(26,86,219,0.12);
+  }
+  .tag.dark {
+    background: var(--ink);
+    color: #c5d9ff;
+    border-color: rgba(111,163,247,0.2);
+  }
+  .sidebar .mini-item {
+    font-size: 8pt;
+    color: var(--mid);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .sidebar .mini-item:last-child { border: none; }
+  .mini-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  /* MAIN */
+  .main { padding: 36px 40px 36px 36px; }
+
+  /* SUMMARY */
+  .summary-block {
+    background: linear-gradient(135deg, #eef2fb 0%, #f0f5ff 100%);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 32px;
+    font-size: 9.5pt;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+  .summary-block strong { color: var(--ink); }
+
+  /* SECTION */
+  .section { margin-bottom: 28px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .section-header h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 13pt;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+  }
+  .section-header .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--line), transparent);
+  }
+  .section-num {
+    font-size: 7pt;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    background: var(--tag-bg);
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* PROJECT CARD */
+  .project-card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .project-card-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .project-card-header h3 { font-size: 10pt; font-weight: 600; }
+  .project-badge {
+    font-size: 6.5pt;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 3px 9px;
+    border-radius: 2px;
+  }
+  .project-card-body { padding: 14px 18px; background: #fff; }
+  .project-desc {
+    font-size: 9pt;
+    color: var(--mid);
+    margin-bottom: 10px;
+    line-height: 1.65;
+  }
+  .project-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+    font-size: 8pt;
+  }
+  .meta-row { display: flex; gap: 6px; }
+  .meta-label { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .meta-value { color: var(--mid); }
+  .meta-value a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .meta-value a:hover { text-decoration: underline; }
+  .stack-tags {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  /* LEADERSHIP CARD */
+  .lead-card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    position: relative;
+    background: #fff;
+  }
+  .lead-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 12px; bottom: 12px;
+    width: 3px;
+    background: var(--accent);
+    border-radius: 0 2px 2px 0;
+  }
+  .lead-card-title { font-size: 10pt; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .lead-card-org { font-size: 8pt; color: var(--accent); font-weight: 500; margin-bottom: 10px; }
+  .lead-bullets { list-style: none; padding: 0; }
+  .lead-bullets li {
+    font-size: 8.8pt;
+    color: var(--mid);
+    padding: 3px 0 3px 16px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .lead-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 8pt;
+    top: 4px;
+  }
+
+  /* STAT ROW */
+  .stat-row { display: flex; gap: 14px; margin-top: 10px; }
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 16px;
+    text-align: center;
+    flex: 1;
+  }
+  .stat-box .num {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 18pt;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-box .label { font-size: 7pt; color: var(--muted); margin-top: 3px; letter-spacing: 0.5px; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 14px;
+    font-size: 7.5pt;
+    letter-spacing: 0.5px;
+  }
+  .footer a { color: #6fa3f7; text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="name-block">
+        <h1>S. M. <span>Fayez</span> Ahmed</h1>
+        <div class="role-tag">AI/ML Practitioner &nbsp;·&nbsp; Educator &nbsp;·&nbsp; Community Leader</div>
+      </div>
+      <div class="contact-block">
+        <div><span class="dot">✦</span><a href="mailto:fayezah1010@gmail.com" target="_blank">fayezah1010@gmail.com</a></div>
+        <div><span class="dot">✦</span>01784-437381</div>
+        <div><span class="dot">✦</span><a href="https://github.com/Fayez7075" target="_blank">github.com/Fayez7075</a></div>
+        <div><span class="dot">✦</span><a href="https://www.linkedin.com/in/s-m-fayez-ahmed/" target="_blank">linkedin.com/in/s-m-fayez-ahmed</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body-grid">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Languages</div>
+        <div class="tag-list">
+          <span class="tag">Python</span>
+          <span class="tag">C</span>
+          <span class="tag">C++</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">ML / DL</div>
+        <div class="skill-group">
+          <div class="skill-group-name">Algorithms</div>
+          <div class="tag-list">
+            <span class="tag">Regression</span>
+            <span class="tag">Classification</span>
+            <span class="tag">Clustering</span>
+            <span class="tag">SVM</span>
+            <span class="tag">Random Forest</span>
+            <span class="tag">XGBoost</span>
+            <span class="tag">KNN</span>
+            <span class="tag">PCA</span>
+            <span class="tag">DBSCAN</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-name">Deep Learning</div>
+          <div class="tag-list">
+            <span class="tag">ANN</span>
+            <span class="tag">CNN</span>
+            <span class="tag">RNN</span>
+            <span class="tag">LSTM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Libraries</div>
+        <div class="tag-list">
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">PyTorch</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Seaborn</span>
+          <span class="tag">Plotly</span>
+          <span class="tag">Hugging Face</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Education</div>
+        <div class="mini-item">
+          <div class="mini-dot"></div>
+          <div>
+            <strong style="font-size:8pt;color:var(--ink)">B.Sc. in CSE</strong><br>
+            <span style="font-size:7.5pt;">Islamic University, Bangladesh (IU)</span><br>
+            <span style="font-size:7pt;color:var(--accent);">2nd Year — Ongoing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Extra</div>
+        <div class="mini-item">
+          <div class="mini-dot"></div>
+          <div style="font-size:7.8pt;">Hackathon Participant<br><span style="color:var(--muted);font-size:7.2pt;">Real-world problem solving</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <!-- SUMMARY -->
+      <div class="summary-block">
+        CSE undergraduate at <strong>Islamic University, Bangladesh (IU)</strong> with practical experience in Machine Learning and Deep Learning. Enjoys working with the <strong>mathematical foundations of ML/DL concepts</strong>, and currently engaged as a <strong>Phitron Campus Ambassador</strong>. Actively organizing seminars and mentoring peers. Goal-oriented to grow as an <strong>AI/ML educator and researcher</strong> who bridges complex theory with accessible, structured learning.
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="section">
+        <div class="section-header">
+          <h2>Featured Projects</h2>
+          <div class="line"></div>
+          <div class="section-num">02 PROJECTS</div>
+        </div>
+
+        <!-- Project 1 -->
+        <div class="project-card">
+          <div class="project-card-header">
+            <h3>Laptop Price Prediction</h3>
+            <span class="project-badge">Machine Learning</span>
+          </div>
+          <div class="project-card-body">
+            <p class="project-desc">
+              Regression-based pricing model built with a rigorous EDA and feature engineering pipeline. Focused on real-world data preprocessing challenges including handling missing values, encoding categorical features, and scaling for optimal model performance.
+            </p>
+            <div class="project-meta">
+              <div class="meta-row"><span class="meta-label">Metric:</span><span class="meta-value">RMSE (Root Mean Squared Error)</span></div>
+              <div class="meta-row"><span class="meta-label">Live Demo:</span><span class="meta-value"><a href="https://huggingface.co/spaces/fayez1010/Laptop-Price-Predict-Project" target="_blank">Hugging Face Spaces ↗</a></span></div>
+            </div>
+            <div class="stack-tags">
+              <span class="tag dark">Python</span>
+              <span class="tag dark">Scikit-learn</span>
+              <span class="tag dark">Pandas</span>
+              <span class="tag dark">NumPy</span>
+              <span class="tag dark">Seaborn</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+          <div class="project-card-header">
+            <h3>GK Question Answering System</h3>
+            <span class="project-badge">Deep Learning · NLP</span>
+          </div>
+          <div class="project-card-body">
+            <p class="project-desc">
+              Built a sequence-based RNN model for predicting answers to general knowledge questions. The model uses tokenization, vocabulary building, and PyTorch DataLoader for preprocessing, and an embedding + RNN architecture for feature learning over tokenized input sequences. It predicts answer tokens from input question sequences using a classification approach.
+            </p>
+            <div class="stack-tags">
+              <span class="tag dark">PyTorch</span>
+              <span class="tag dark">RNN / LSTM</span>
+              <span class="tag dark">NLP Pipeline</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEADERSHIP -->
+      <div class="section">
+        <div class="section-header">
+          <h2>Leadership &amp; Teaching</h2>
+          <div class="line"></div>
+          <div class="section-num">KEY STRENGTH</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-row" style="margin-bottom:14px;">
+          <div class="stat-box">
+            <div class="num">100+</div>
+            <div class="label">Students Reached<br>via Organized Seminar</div>
+          </div>
+          <div class="stat-box">
+            <div class="num">2</div>
+            <div class="label">Active Community<br>Roles Held</div>
+          </div>
+        </div>
+
+        <!-- Card 1 -->
+        <div class="lead-card">
+          <div class="lead-card-title">Phitron Campus Ambassador</div>
+          <div class="lead-card-org">Phitron &nbsp;·&nbsp; Islamic University (IU) Chapter</div>
+          <ul class="lead-bullets">
+            <li>Co-organized an offline technical seminar with Phitron and a university club, successfully engaging <strong>100+ students</strong> in structured AI/ML learning.</li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="lead-card">
+          <div class="lead-card-title">Active Member</div>
+          <div class="lead-card-org">BASIS Students' Forum &nbsp;·&nbsp; IU Chapter</div>
+          <ul class="lead-bullets">
+            <li>Engaged in technology advocacy, community knowledge-sharing, and CSE industry networking events.</li>
+            <li>Contributed to building a collaborative tech-learning culture within the university.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    S. M. Fayez Ahmed &nbsp;·&nbsp;
+    <a href="mailto:fayezah1010@gmail.com" target="_blank">fayezah1010@gmail.com</a> &nbsp;·&nbsp;
+    <a href="https://github.com/Fayez7075" target="_blank">github.com/Fayez7075</a> &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/s-m-fayez-ahmed/" target="_blank">linkedin.com/in/s-m-fayez-ahmed</a>
+  </div>
+
+</div>
+</body>
+</html>
